@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Analisador de Roleta (Códigos 1-3)
 // @namespace    alexandre.roleta
-// @version      1.4.0
+// @version      1.4.1
 // @description  Lê os últimos números da roleta ao vivo (dentro do jogo) e indica gatilhos e entradas dos Códigos 1 a 4, com placar Win/Loss e até 2 proteções. Só lê a tela; não clica nem aposta.
 // @match        *://*/*
 // @run-at       document-idle
@@ -34,16 +34,16 @@
   const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify({ nums: nums.slice(-2000), cfg })); } catch (e) {} };
 
   const STRATS = [
-    { id: 'c1', nome: 'Código 1 · V5 Alternância', curto: 'C1', cor: '#e9b949', check(h) {
+    { id: 'c1', nome: 'Código 1 · V5 Alternância', curto: 'V5', cor: '#e9b949', check(h) {
       if (h.length < 2) return null; const a = h[h.length - 2], b = h[h.length - 1];
       if (T1.has(a) && T1.has(b) && ((baixo(a) && alto(b)) || (alto(a) && baixo(b))))
         return { alvo: '19 e 31 com 5 vizinhos', cov: uni(viz(19, 5), viz(31, 5)), motivo: `${a} → ${b}` };
       return null; } },
-    { id: 'c2', nome: 'Código 2 · Dúzia 3', curto: 'C2', cor: '#3fc6e0', check(h) {
+    { id: 'c2', nome: 'Código 2 · Dúzia 3', curto: 'PRIMOS', cor: '#3fc6e0', check(h) {
       if (h.length < 2) return null; const a = h[h.length - 2], b = h[h.length - 1];
       if (a >= 25 && b >= 25) return { alvo: '30 e 35 com 5 vizinhos', cov: uni(viz(30, 5), viz(35, 5)), motivo: `${a} → ${b}` };
       return null; } },
-    { id: 'c3', nome: 'Código 3 · Terminais', curto: 'C3', cor: '#c08bff', check(h) {
+    { id: 'c3', nome: 'Código 3 · Terminais', curto: 'TERMINAIS', cor: '#c08bff', check(h) {
       const L = h.length; if (!L) return null; const b = h[L - 1], t = b % 10;
       if (b === 0 || t < 1 || t > 6) return null;
       const fam = [t, t + 10, t + 20, t + 30].filter(x => x <= 36), cov = uni(...fam.map(x => viz(x, 2)));
@@ -52,7 +52,7 @@
         if (h.slice(i + 1, i + 4).some(y => cov.includes(y))) pag++; }
       if (pag < cfg.pag3) return null;
       return { alvo: `Terminal ${t} (${fam.join(', ')}) com 2 vizinhos`, cov, motivo: `terminal ${t} pagou ${pag}x` }; } },
-    { id: 'c4', nome: 'Código 4 · Block', curto: 'C4', cor: '#ff8a4c', check(h) {
+    { id: 'c4', nome: 'Código 4 · Block', curto: 'BLOCK', cor: '#ff8a4c', check(h) {
       const L = h.length; if (!L) return null; const b = h[L - 1], a = L > 1 ? h[L - 2] : -1;
       const cov = uni(viz(36, 9), viz(12, 2)), alvo = '36 com 9 vizinhos e 12 com 2 vizinhos';
       if (a >= 13 && a <= 24 && b >= 13 && b <= 24) return { alvo, cov, orig: 'd2', motivo: `dúzia 2 ${a} → ${b} (forte)` };
@@ -151,7 +151,7 @@
   .tg{display:inline-block;border-radius:99px;padding:0 7px;font-weight:700;font-size:11px;margin:1px 3px 1px 0}
   .w{background:#1fae62}.l{background:#d9364a}.pp{background:rgba(255,255,255,.2)}.tr{background:#e9b949;color:#1d1606}
   table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
-  td,th{padding:3px 2px;text-align:right;border-bottom:1px solid rgba(255,255,255,.12)}
+  td,th{padding:3px 2px;font-size:11.5px;text-align:right;border-bottom:1px solid rgba(255,255,255,.12)}
   td:first-child,th:first-child{text-align:left}
   .pos{color:#5fe39a}.neg{color:#ff7a8a}
   .row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
