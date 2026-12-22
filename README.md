@@ -1,6 +1,6 @@
 # Analisador de Roleta (Tampermonkey)
 
-Script que roda dentro do jogo de roleta ao vivo, lê os últimos números e indica os gatilhos e entradas dos Códigos 1 a 4, com placar Win/Loss (até 2 proteções, triplicando). Só lê a tela; não clica nem aposta.
+Script que roda dentro do jogo de roleta ao vivo, lê os últimos números e indica os gatilhos e entradas das estratégias V5, PRIMOS, TERMINAIS e BLOCK, com placar Win/Loss (até 2 proteções, triplicando). Só lê a tela; não clica nem aposta.
 
 ## Instalar
 
@@ -17,9 +17,9 @@ O Tampermonkey verifica este repositório automaticamente e instala versões nov
 
 ## Estratégias
 
-| Código | Gatilho | Entrada |
+| Estratégia | Gatilho | Entrada |
 |---|---|---|
-| 1 · V5 Alternância | 2 números seguidos da lista (1, 2, 3, 4, 7, 9, 14–22, 25, 26, 29, 31, 32, 33), alternando baixo/alto | 19 e 31 com 5 vizinhos |
-| 2 · Dúzia 3 | 2 números seguidos da 3ª dúzia | 30 e 35 com 5 vizinhos |
-| 3 · Terminais | Terminal 1–6 que pagou pelo menos 2x nos últimos 5 giros | Terminal com 2 vizinhos |
-| 4 · Block | 15, 18, 31, 20 ou 0; ou 2 seguidos da 2ª dúzia (mais assertivo) | 36 com 9 vizinhos e 12 com 2 vizinhos |
+| V5 | 2 números seguidos da lista (1, 2, 3, 4, 7, 9, 14–22, 25, 26, 29, 31, 32, 33), alternando baixo/alto | 19 e 31 com 5 vizinhos |
+| PRIMOS | 2 números seguidos da 3ª dúzia | 30 e 35 com 5 vizinhos |
+| TERMINAIS | Terminal 1–6 que pagou pelo menos 2x nos últimos 5 giros | Terminal com 2 vizinhos |
+| BLOCK | 15, 18, 31, 20 ou 0; ou 2 seguidos da 2ª dúzia (mais assertivo) | 36 com 9 vizinhos e 12 com 2 vizinhos |
