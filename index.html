@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analisador de Roleta · Instalação</title>
+<style>
+:root{--verde:#0f4d34;--ouro:#e9b949;--claro:#eef5f0}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--verde);color:#f4efe2}
+main{max-width:720px;margin:0 auto;padding:32px 18px 48px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px}
+.sub{color:#cfe3d6;margin:0 0 26px}
+.btn{display:block;text-align:center;background:var(--ouro);color:#1d1606;font-weight:800;font-size:20px;padding:18px;border-radius:14px;text-decoration:none;margin:18px 0 8px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.card{background:#f7f3e8;color:#14201a;border-radius:14px;padding:18px 20px;margin-top:16px}
+.card h2{margin:0 0 6px;font-size:19px;color:var(--verde)}
+ol{margin:6px 0 0;padding-left:22px}li{margin:4px 0}
+code{background:var(--claro);padding:1px 6px;border-radius:5px;font-size:15px}
+.aviso{font-size:14px;color:#cfe3d6;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Analisador de Roleta</h1>
+  <p class="sub">Painel que lê os últimos números da mesa ao vivo e indica as entradas das estratégias V5, PRIMOS, TERMINAIS e BLOCK. Precisa de computador com Google Chrome.</p>
+
+  <div class="card">
+    <h2>1. Instale o Tampermonkey</h2>
+    <ol>
+      <li>Abra a <a href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo">página do Tampermonkey na Chrome Web Store</a> (desenvolvedor Jan Biniok).</li>
+      <li>Clique em <b>Usar no Chrome</b> e depois em <b>Adicionar extensão</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>2. Permita os scripts</h2>
+    <ol>
+      <li>Clique com o botão direito no ícone do Tampermonkey e escolha <b>Gerenciar extensão</b>.</li>
+      <li>Ative a chave <b>Permitir scripts do usuário</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>3. Instale o analisador</h2>
+    <p style="margin:0">Clique no botão e confirme em <b>Instalar</b> na tela do Tampermonkey.</p>
+    <a class="btn" href="analisador-roleta.user.js">Instalar o Analisador</a>
+    <p style="margin:0;font-size:14px">O script se atualiza sozinho.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. Abra a mesa</h2>
+    <p style="margin:0">O painel aparece por cima do jogo. Confira se a linha <b>Fonte lida</b> bate com o histórico da mesa; se não bater, use <b>Trocar fonte</b>.</p>
+  </div>
+
+  <p class="aviso">O analisador aplica as regras e conta os resultados, mas não prevê números nem garante lucro: cada giro é independente e a casa mantém vantagem. Aposte só o que pode perder. Proibido para menores de 18 anos.</p>
+</main>
+</body>
+</html>

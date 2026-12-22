@@ -4,12 +4,15 @@ Script que roda dentro do jogo de roleta ao vivo, lê os últimos números e ind
 
 ## Instalar
 
-1. Instale a extensão **Tampermonkey** no Chrome (Chrome Web Store, desenvolvedor Jan Biniok). Se pedir, ative o **Modo do desenvolvedor** em `chrome://extensions`.
-2. Abra o link abaixo e clique em **Instalar**:
+Página de instalação: **https://alexlucena1981.github.io/extensao_roleta/**
+
+1. Instale a extensão **Tampermonkey** no Chrome (Chrome Web Store, desenvolvedor Jan Biniok).
+2. Clique com o botão direito no ícone do Tampermonkey → **Gerenciar extensão** → ative **Permitir scripts do usuário**.
+3. Abra o link abaixo e clique em **Instalar**:
 
    **https://raw.githubusercontent.com/AlexLucena1981/extensao_roleta/main/analisador-roleta.user.js**
 
-3. Abra a mesa da roleta. O painel **Analisador** aparece por cima do jogo em alguns segundos.
+4. Abra a mesa da roleta. O painel **Analisador** aparece por cima do jogo em alguns segundos.
 
 ## Atualizações
 
