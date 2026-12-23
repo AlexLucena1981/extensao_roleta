@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Analisador de Roleta (Códigos 1-3)
 // @namespace    alexandre.roleta
-// @version      1.4.2
+// @version      1.5.0
 // @description  Lê os últimos números da roleta ao vivo (dentro do jogo) e indica gatilhos e entradas das estratégias V5, PRIMOS, TERMINAIS e BLOCK, com placar Win/Loss e até 2 proteções. Só lê a tela; não clica nem aposta.
 // @match        *://*/*
 // @run-at       document-idle
@@ -108,20 +108,33 @@
     return cfg.invertido ? a.reverse() : a; // retorna mais recente primeiro
   }
 
-  let prev = null, pausado = false, status = 'procurando o histórico…';
+  let prev = null, pausado = false, status = 'procurando o histórico…', statusAte = 0;
+  // Compara a faixa da mesa (mais recente primeiro) com o histórico salvo.
+  // Se continua a sequência, acrescenta os números novos; se não encaixa, é outra mesa: começa sessão nova.
+  function sincronizar(a) {
+    if (!nums.length) { nums = a.slice().reverse(); status = 'histórico da mesa importado'; statusAte = Date.now() + 15000; render(); return; }
+    const rec = nums.slice(-a.length).reverse();
+    for (let s = 0; s <= a.length - 4; s++) {
+      const tail = a.slice(s), m = Math.min(tail.length, rec.length);
+      if (m >= 4 && tail.slice(0, m).join() === rec.slice(0, m).join()) {
+        if (s > 0) { for (let i = s - 1; i >= 0; i--) nums.push(a[i]); render(); }
+        return;
+      }
+    }
+    nums = a.slice().reverse();
+    status = 'outra mesa detectada: sessão nova iniciada'; statusAte = Date.now() + 15000;
+    render();
+  }
   function tick() {
     if (pausado) return;
     if (fonteIdx < 0 || !cands[fonteIdx] || !cands[fonteIdx].el.isConnected) { if (!escolherFonte()) { status = 'histórico não encontrado'; ui(); return; } prev = null; }
-    const a = lerFonte(); if (!a || !a.length) return;
-    status = `lendo fonte ${fonteIdx + 1}/${cands.length}`;
-    if (!prev) { prev = a; if (!nums.length) { nums.push(...a.slice().reverse()); render(); } else ui(); return; }
-    if (a.join() === prev.join()) return;
-    let k = -1;
-    for (let s = 1; s <= Math.max(1, a.length - 3); s++) { const tail = a.slice(s); if (tail.length && tail.join() === prev.slice(0, tail.length).join()) { k = s; break; } }
-    if (k > 0) { for (let i = k - 1; i >= 0; i--) nums.push(a[i]); render(); }
-    else status = 'histórico mudou sem encaixe; ressincronizado';
+    const a = lerFonte(); if (!a || a.length < 4) return;
+    if (prev && a.join() === prev.join()) return;
+    if (Date.now() > statusAte) status = `lendo fonte ${fonteIdx + 1}/${cands.length}`;
+    sincronizar(a);
     prev = a; ui();
   }
+
 
   // ---------------- Interface ----------------
   const host = document.createElement('div');
